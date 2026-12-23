@@ -15,7 +15,7 @@ Python 3.8 or newer is recommended. Create a virtual environment and install the
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 python -m pip install opencv-python numpy matplotlib notebook
 ```
 
