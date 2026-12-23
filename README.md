@@ -1,61 +1,60 @@
 # Face and Eye Detection Using OpenCV
 
-## Overview
-This repository implements automated face and eye detection in static images and live video streams using OpenCV's pre-trained Haar feature-based cascade classifiers. It demonstrates the application of cascade classifiers, evaluates detection performance under varying conditions such as single portraits, multi-person scenes, and subjects with eyewear, and explores parameter tuning for scale factors and neighbor thresholds. Additionally, it provides an implementation for real-time face tracking through webcam capture.
+This notebook demonstrates face and eye detection in sample images and live webcam frames using OpenCV's pre-trained Haar cascade classifiers. It also explores how detector parameters and image conditions affect the results.
 
-## Prerequisites
-To run this project, Python 3.8 or higher is required along with the necessary scientific and computer vision packages.
+## Features
 
-### Dependencies
-Install the required libraries using pip:
+- Detect frontal faces and eyes in the supplied sample images.
+- Compare detection behavior with different `scaleFactor` and `minNeighbors` settings.
+- Access OpenCV's bundled Haar cascade files through `cv2.data.haarcascades`; no separate model download is needed.
+- Optionally run face detection on a live webcam stream.
+
+## Requirements
+
+Python 3.8 or newer is recommended. Create a virtual environment and install the packages:
 
 ```bash
-pip install opencv-python numpy matplotlib notebook
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+python -m pip install opencv-python numpy matplotlib notebook
 ```
 
-### Pre-trained Models
-No external model downloads are necessary. The project utilizes OpenCV's built-in Haar cascade XML files (`haarcascade_frontalface_default.xml` and `haarcascade_eye.xml`), which are included by default with `opencv-python` and accessible via `cv2.data.haarcascades`.
+## Run
 
-## How to Run
+Clone the repository and launch the notebook from its root directory:
 
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/your-username/Face-Eye-Detection-OpenCV.git
-   cd Face-Eye-Detection-OpenCV
-   ```
+```bash
+git clone https://github.com/bsuryaprakash06/Face-Eye-Detection-OpenCV.git
+cd Face-Eye-Detection-OpenCV
+jupyter notebook Face-Eye-Detection-OpenCV.ipynb
+```
 
-2. **Set Up a Virtual Environment (Recommended)**
-   ```bash
-   python -m venv venv
-   # Windows
-   venv\Scripts\activate
-   # Linux / macOS
-   source venv/bin/activate
-   ```
+Run the cells in order. The notebook uses the supplied `Ryan.jpg`, `Chandler.PNG`, and `PaulWalker.jpg` images. File-name capitalization matters on case-sensitive systems.
 
-3. **Install Required Packages**
-   ```bash
-   pip install opencv-python numpy matplotlib notebook
-   ```
+The webcam portion requires a connected camera and may need a different device index. If the default camera does not open, change the index passed to `cv2.VideoCapture` (for example, from `1` to `0`). Stop the notebook cell when finished to release the camera.
 
-4. **Launch the Notebook**
-   ```bash
-   jupyter notebook Face-Eye-Detection-OpenCV.ipynb
-   ```
+## Repository contents
 
-5. **Run the Analysis Pipeline**
-   - **Image Ingestion:** Load sample images (`Ryan.jpg`, `Chandler.png`, and `PaulWalker.jpg`) with `cv2.imread` and convert BGR color channels to RGB for Matplotlib rendering.
-   - **Frontal Face Detection:** Run the `detect_face()` function using `haarcascade_frontalface_default.xml` configured with `scaleFactor=1.1` and `minNeighbors=5`.
-   - **Parameter Tuning:** Execute `adj_detect_face()` with `scaleFactor=1.2` to observe the detector's sensitivity on group photographs with angled or profile faces.
-   - **Eye Detection:** Execute `detect_eyes()` using `haarcascade_eye.xml` on portrait images to assess performance on unobstructed eyes versus subjects wearing glasses.
-   - **Real-Time Video Detection:** Initialize camera capture using `cv2.VideoCapture` to stream frames, apply detection in real time, and display annotated frames with live figure updates. *(Note: Adjust the camera index in `cv2.VideoCapture(1)` to `0` if using a default built-in webcam).*
+```text
+.
+├── Chandler.PNG
+├── Face-Eye-Detection-OpenCV.ipynb
+├── PaulWalker.jpg
+├── Ryan.jpg
+├── LICENSE
+└── README.md
+```
 
-## Results
-- **Face Detection:** Detected faces are demarcated with white rectangular bounding boxes (`cv2.rectangle` with line thickness 10). Frontal faces in unobstructed portraits (such as `Chandler.png`) are reliably identified. In multi-subject images (`PaulWalker.jpg`), frontal faces are accurately localized, whereas profile or partially turned faces may be bypassed due to the geometric orientation constraints of frontal cascades.
-- **Eye Detection:** The eye detector performs accurately on unobstructed frontal portraits (`Ryan.jpg`). However, for subjects wearing eyeglasses (`Chandler.png`), reflections and frame borders alter the characteristic intensity gradients around the iris and sclera, preventing positive detection under standard threshold parameters.
-- **Real-Time Video:** Camera frames are processed on a per-frame basis, providing responsive bounding box tracking around the subject's face during live streaming.
+## Limitations
+
+Haar cascades work best on clear, front-facing subjects. Profile faces, occlusion, poor lighting, and glasses can reduce detection accuracy. This educational example is not a biometric identification system.
 
 ## References
-- Viola, P., & Jones, M. (2001). *Rapid Object Detection using a Boosted Cascade of Simple Features*. IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR).
-- OpenCV Documentation: [Cascade Classifier Tutorial](https://docs.opencv.org/master/db/d28/tutorial_cascade_classifier.html)
-- OpenCV Source: [Haar Cascades Repository](https://github.com/opencv/opencv/tree/master/data/haarcascades)
+
+- Viola, P., and Jones, M. (2001). Rapid Object Detection using a Boosted Cascade of Simple Features. *CVPR*.
+- [OpenCV Cascade Classifier tutorial](https://docs.opencv.org/4.x/db/d28/tutorial_cascade_classifier.html)
+- [OpenCV Haar cascade data](https://github.com/opencv/opencv/tree/4.x/data/haarcascades)
+
+## License
+
+See [LICENSE](LICENSE) for the terms applicable to this repository.
